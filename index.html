@@ -45,6 +45,9 @@ h1 .accent { color:#10a37f; }
   background:#10a37f22; color:#10a37f; border:1px solid #10a37f44;
 }
 .card .badge.official { background:#f59e0b22; color:#f59e0b; border-color:#f59e0b44; }
+.card .thumb { margin:-18px -18px 0; overflow:hidden; border-radius:14px 14px 0 0; aspect-ratio:16/9; background:#0d0f14; }
+.card .thumb img { width:100%; height:100%; object-fit:cover; display:block; transition:transform .25s; }
+.card:hover .thumb img { transform:scale(1.04); }
 .card h3 { font-size:16.5px; font-weight:700; padding-right:80px; }
 .card .desc { font-size:13px; color:#9aa0a6; flex:1; }
 .card .meta { display:flex; gap:10px; flex-wrap:wrap; font-size:12px; color:#6b7280; }
@@ -106,54 +109,54 @@ footer a { color:#10a37f; text-decoration:none; }
 <script>
 const GAMES = [
   // ===== OpenAI 官方托管 =====
-  {n:"Emberfall · The Hollow Below", c:"official", e:"🕯️", d:"OpenAI 官方托管的 Astra 示范作。地下世界探索，黑暗中举灯前行，光影是最大亮点。", tags:"官方 地下城 探索 光影", u:"https://emberfall-hollow-playtest.openai.chatgpt.site/", s:""},
-  {n:"巴黎地铁模拟器 Métro Paris", c:"official", e:"🚇", d:"OpenAI 官方托管的另一款。坐进巴黎地铁驾驶室，沿真实线路开一圈。", tags:"官方 模拟 驾驶 巴黎", u:"https://metro-paris-simulator.openai.chatgpt.site/", s:""},
+  {n:"Emberfall · The Hollow Below", c:"official", e:"🕯️", d:"OpenAI 官方托管的 Astra 示范作。地下世界探索，黑暗中举灯前行，光影是最大亮点。", tags:"官方 地下城 探索 光影", u:"https://emberfall-hollow-playtest.openai.chatgpt.site/", s:"", img:"webshots/emberfall_hollow_playtest_openai_chatgpt_site.jpg"},
+  {n:"巴黎地铁模拟器 Métro Paris", c:"official", e:"🚇", d:"OpenAI 官方托管的另一款。坐进巴黎地铁驾驶室，沿真实线路开一圈。", tags:"官方 模拟 驾驶 巴黎", u:"https://metro-paris-simulator.openai.chatgpt.site/", s:"", img:"webshots/metro_paris_simulator_openai_chatgpt_site.jpg"},
   // ===== 中式美学 =====
-  {n:"清明上河 · 汴河", c:"cn", e:"🏮", d:"动态版《清明上河图》：汴河两岸市井、船只、骆驼队，镜头沿河推进，适合闲逛截图。", tags:"中式 国风 探索 宋朝", u:"https://qingming-riverside.vercel.app", s:""},
-  {n:"雾隐山门 · 苍梧卷", c:"cn", e:"⛰️", d:"歸藏（@op7418）的中式山水场景，云雾奇峰+古寺山门，每个元素可交互。", tags:"中式 山水 交互 歸藏", u:"https://wuyin-shanmen.op7418.chatgpt.site", s:"https://x.com/op7418"},
-  {n:"长风 · 云海飞行", c:"cn", e:"🪁", d:"歸藏另一款：御风飞行穿云海，国风写意。", tags:"中式 飞行 云海", u:"https://changfeng-guizang.op7418.chatgpt.site", s:"https://x.com/op7418"},
-  {n:"旧城区 · 放学路", c:"cn", e:"🎒", d:"中国式放学路 walking simulator，小卖部、居民楼、夕阳，怀旧氛围拉满。", tags:"中式 怀旧 散步", u:"https://old-town-serein.sgyno09.chatgpt.site/", s:""},
-  {n:"没有对岸 · No Far Shore", c:"cn", e:"🌊", d:"国风行船小游戏，顺水漂流，看看能漂多远。", tags:"中式 行船 休闲", u:"https://no-far-shore.pages.dev", s:""},
-  {n:"软西瓜 · 果冻工坊", c:"chill", e:"🍉", d:"物理软体西瓜，捏、摔、弹，纯解压。", tags:"解压 物理 沙盒", u:"https://threerocks.github.io/melt-melon", s:""},
+  {n:"清明上河 · 汴河", c:"cn", e:"🏮", d:"动态版《清明上河图》：汴河两岸市井、船只、骆驼队，镜头沿河推进，适合闲逛截图。", tags:"中式 国风 探索 宋朝", u:"https://qingming-riverside.vercel.app", s:"", img:"webshots/qingming_riverside_vercel_app.jpg"},
+  {n:"雾隐山门 · 苍梧卷", c:"cn", e:"⛰️", d:"歸藏（@op7418）的中式山水场景，云雾奇峰+古寺山门，每个元素可交互。", tags:"中式 山水 交互 歸藏", u:"https://wuyin-shanmen.op7418.chatgpt.site", s:"https://x.com/op7418", img:"webshots/wuyin_shanmen_op7418_chatgpt_site.jpg"},
+  {n:"长风 · 云海飞行", c:"cn", e:"🪁", d:"歸藏另一款：御风飞行穿云海，国风写意。", tags:"中式 飞行 云海", u:"https://changfeng-guizang.op7418.chatgpt.site", s:"https://x.com/op7418", img:"webshots/changfeng_guizang_op7418_chatgpt_site.jpg"},
+  {n:"旧城区 · 放学路", c:"cn", e:"🎒", d:"中国式放学路 walking simulator，小卖部、居民楼、夕阳，怀旧氛围拉满。", tags:"中式 怀旧 散步", u:"https://old-town-serein.sgyno09.chatgpt.site/", s:"", img:"webshots/old_town_serein_sgyno09_chatgpt_site.jpg"},
+  {n:"没有对岸 · No Far Shore", c:"cn", e:"🌊", d:"国风行船小游戏，顺水漂流，看看能漂多远。", tags:"中式 行船 休闲", u:"https://no-far-shore.pages.dev", s:"", img:"webshots/no_far_shore_pages_dev.jpg"},
+  {n:"软西瓜 · 果冻工坊", c:"chill", e:"🍉", d:"物理软体西瓜，捏、摔、弹，纯解压。", tags:"解压 物理 沙盒", u:"https://threerocks.github.io/melt-melon", s:"", img:"webshots/threerocks_github_io_melt_melon.jpg"},
   // ===== 竞速 =====
-  {n:"STORM RACE · Tsuchiya Workshop", c:"racing", e:"🌧️", d:"土屋圭市风 Kap 涉谷暴雨漂移，湿滑路面物理做得认真。", tags:"竞速 漂移 暴雨", u:"https://storm-race.vercel.app", s:""},
-  {n:"Nanolize Rally", c:"racing", e:"🏁", d:"NVlabs 官方 demo 配套的雨中拉力，code2video 管线生成。", tags:"竞速 拉力 雨", u:"https://nanolize.github.io/nanolize-rally/", s:""},
-  {n:"Bonbon Rally · 糖果拉力赛", c:"racing", e:"🍬", d:"糖果画风卡丁车，休闲竞速。", tags:"竞速 卡丁 休闲", u:"https://lxfater.github.io/bonbon-rally/", s:""},
-  {n:"巅峰拉力 · Rift Rally", c:"racing", e:"⛰️", d:"中文拉力赛，山路漂移。", tags:"竞速 拉力 山路", u:"https://milesgame.fun/rift-rally/", s:""},
-  {n:"FROSTLINE · 云顶追逐", c:"racing", e:"🏔️", d:"雪山竞速，粉紫云海从日出骑进银河（少数派实测同款场景）。", n2:1, tags:"竞速 雪山 云海", u:"https://frostline-snow-chase.iamsonic-huang.chatgpt.site", s:""},
-  {n:"Mini Moto · Pine Ridge Park", c:"racing", e:"🏍️", d:"迷你摩托林道越野，物理轻量化，好上手。", tags:"竞速 摩托 林道", u:"https://mini-moto-park.chipchaunceytheonlyone.chatgpt.site/", s:""},
-  {n:"Jozi Rush · Gauteng Taxi Run", c:"racing", e:"🚕", d:"约翰内斯堡小巴出租车，非洲街头疯狂抢客。", tags:"竞速 出租车 街头", u:"https://jozi-rush-by-thami.thami.chatgpt.site/", s:""},
-  {n:"Sunwind · Aurelia", c:"racing", e:"🚲", d:"单车骑行观景游戏，从平原骑进星空。", tags:"竞速 单车 观景", u:"https://sunwind-cycling-h7k9.tokengremlin.chatgpt.site/", s:""},
+  {n:"STORM RACE · Tsuchiya Workshop", c:"racing", e:"🌧️", d:"土屋圭市风 Kap 涉谷暴雨漂移，湿滑路面物理做得认真。", tags:"竞速 漂移 暴雨", u:"https://storm-race.vercel.app", s:"", img:"webshots/storm_race_vercel_app.jpg"},
+  {n:"Nanolize Rally", c:"racing", e:"🏁", d:"NVlabs 官方 demo 配套的雨中拉力，code2video 管线生成。", tags:"竞速 拉力 雨", u:"https://nanolize.github.io/nanolize-rally/", s:"", img:"webshots/nanolize_github_io_nanolize_rally.jpg"},
+  {n:"Bonbon Rally · 糖果拉力赛", c:"racing", e:"🍬", d:"糖果画风卡丁车，休闲竞速。", tags:"竞速 卡丁 休闲", u:"https://lxfater.github.io/bonbon-rally/", s:"", img:"webshots/lxfater_github_io_bonbon_rally.jpg"},
+  {n:"巅峰拉力 · Rift Rally", c:"racing", e:"⛰️", d:"中文拉力赛，山路漂移。", tags:"竞速 拉力 山路", u:"https://milesgame.fun/rift-rally/", s:"", img:"webshots/milesgame_fun_rift_rally.jpg"},
+  {n:"FROSTLINE · 云顶追逐", c:"racing", e:"🏔️", d:"雪山竞速，粉紫云海从日出骑进银河（少数派实测同款场景）。", n2:1, tags:"竞速 雪山 云海", u:"https://frostline-snow-chase.iamsonic-huang.chatgpt.site", s:"", img:"webshots/frostline_snow_chase_iamsonic_huang_chatgpt_site.jpg"},
+  {n:"Mini Moto · Pine Ridge Park", c:"racing", e:"🏍️", d:"迷你摩托林道越野，物理轻量化，好上手。", tags:"竞速 摩托 林道", u:"https://mini-moto-park.chipchaunceytheonlyone.chatgpt.site/", s:"", img:"webshots/mini_moto_park_chipchaunceytheonlyone_chatgpt_site.jpg"},
+  {n:"Jozi Rush · Gauteng Taxi Run", c:"racing", e:"🚕", d:"约翰内斯堡小巴出租车，非洲街头疯狂抢客。", tags:"竞速 出租车 街头", u:"https://jozi-rush-by-thami.thami.chatgpt.site/", s:"", img:"webshots/jozi_rush_by_thami_thami_chatgpt_site.jpg"},
+  {n:"Sunwind · Aurelia", c:"racing", e:"🚲", d:"单车骑行观景游戏，从平原骑进星空。", tags:"竞速 单车 观景", u:"https://sunwind-cycling-h7k9.tokengremlin.chatgpt.site/", s:"", img:"webshots/sunwind_cycling_h7k9_tokengremlin_chatgpt_site.jpg"},
   // ===== 探索/世界 =====
-  {n:"Mossmere · A Living Miniature", c:"world", e:"🍃", d:"一个活的微缩苔藓世界，昼夜循环，生物自主活动，纯治愈。", tags:"探索 微缩 生态 治愈", u:"https://mossmere.netlify.app/", s:""},
-  {n:"Koharu Village", c:"world", e:"🏡", d:"日式温泉小村闲逛，cozy game 风格，无目标纯逛。", tags:"探索 日式 小村 cozy", u:"https://koharu-village.pages.dev", s:""},
-  {n:"Afterlight · District 09", c:"world", e:"🌃", d:"赛博朋克街区夜景漫步，霓虹雨夜（少数派实测点名表扬的运镜）。", tags:"探索 赛博朋克 夜景", u:"https://afterlight-cyberpunk.nickfromlater.chatgpt.site/", s:""},
-  {n:"Duskward", c:"world", e:"🌆", d:"黄昏世界平台跳跃探索。", tags:"探索 跳跃 黄昏", u:"https://duskward-3js.vercel.app", s:""},
-  {n:"Starglade", c:"world", e:"⚔️", d:"奇幻小镇 Starglade 闲逛，ARPG 雏形。", tags:"探索 奇幻 小镇", u:"https://kevintngo.github.io/starglade-astra/", s:""},
-  {n:"Gulmarg · Kashmir", c:"world", e:"🏔️", d:"克什米尔雪山村落自由探索，喜马拉雅背景。", tags:"探索 雪山 村落", u:"https://gulmarg-kashmir.netlify.app/", s:""},
-  {n:"Orbit", c:"world", e:"🪐", d:"太空天体引力弹珠，行星引力玩弹弓。", tags:"探索 太空 引力", u:"https://nextorbit.vercel.app/", s:""},
-  {n:"Stillwater", c:"world", e:"🐠", d:"动态水族箱，鱼群、水草、光柱，挂机看鱼。", tags:"探索 水族 挂机", u:"https://stillwater-aquarium.vercel.app/", s:""},
-  {n:"Emberfall 之外 · The Last Titan 360", c:"official", e:"🤖", d:"泰坦机甲 360° 互动回放，拖动视角看战场。", tags:"官方 机甲 360", u:"https://last-titan-360.recentpangolin4.chatgpt.site/", s:""},
+  {n:"Mossmere · A Living Miniature", c:"world", e:"🍃", d:"一个活的微缩苔藓世界，昼夜循环，生物自主活动，纯治愈。", tags:"探索 微缩 生态 治愈", u:"https://mossmere.netlify.app/", s:"", img:"webshots/mossmere_netlify_app.jpg"},
+  {n:"Koharu Village", c:"world", e:"🏡", d:"日式温泉小村闲逛，cozy game 风格，无目标纯逛。", tags:"探索 日式 小村 cozy", u:"https://koharu-village.pages.dev", s:"", img:"webshots/koharu_village_pages_dev.jpg"},
+  {n:"Afterlight · District 09", c:"world", e:"🌃", d:"赛博朋克街区夜景漫步，霓虹雨夜（少数派实测点名表扬的运镜）。", tags:"探索 赛博朋克 夜景", u:"https://afterlight-cyberpunk.nickfromlater.chatgpt.site/", s:"", img:"webshots/afterlight_cyberpunk_nickfromlater_chatgpt_site.jpg"},
+  {n:"Duskward", c:"world", e:"🌆", d:"黄昏世界平台跳跃探索。", tags:"探索 跳跃 黄昏", u:"https://duskward-3js.vercel.app", s:"", img:"webshots/duskward_3js_vercel_app.jpg"},
+  {n:"Starglade", c:"world", e:"⚔️", d:"奇幻小镇 Starglade 闲逛，ARPG 雏形。", tags:"探索 奇幻 小镇", u:"https://kevintngo.github.io/starglade-astra/", s:"", img:"webshots/kevintngo_github_io_starglade_astra.jpg"},
+  {n:"Gulmarg · Kashmir", c:"world", e:"🏔️", d:"克什米尔雪山村落自由探索，喜马拉雅背景。", tags:"探索 雪山 村落", u:"https://gulmarg-kashmir.netlify.app/", s:"", img:"webshots/gulmarg_kashmir_netlify_app.jpg"},
+  {n:"Orbit", c:"world", e:"🪐", d:"太空天体引力弹珠，行星引力玩弹弓。", tags:"探索 太空 引力", u:"https://nextorbit.vercel.app/", s:"", img:"webshots/nextorbit_vercel_app.jpg"},
+  {n:"Stillwater", c:"world", e:"🐠", d:"动态水族箱，鱼群、水草、光柱，挂机看鱼。", tags:"探索 水族 挂机", u:"https://stillwater-aquarium.vercel.app/", s:"", img:"webshots/stillwater_aquarium_vercel_app.jpg"},
+  {n:"Emberfall 之外 · The Last Titan 360", c:"official", e:"🤖", d:"泰坦机甲 360° 互动回放，拖动视角看战场。", tags:"官方 机甲 360", u:"https://last-titan-360.recentpangolin4.chatgpt.site/", s:"", img:"webshots/last_titan_360_recentpangolin4_chatgpt_site.jpg"},
   // ===== 动作/射击 =====
-  {n:"STILLBREAK · Port Aurelia", c:"action", e:"💥", d:"可破坏港口城市，楼能炸、地能陷，物理破坏是卖点。", tags:"动作 破坏 物理", u:"https://jasonmichalas.github.io/stillbreak/", s:"https://github.com/JasonMichalas/stillbreak/blob/main/PROMPT.md"},
-  {n:"枪火军团 · GATEFRONT", c:"action", e:"🔫", d:"第一人称射击，波次敌人+武器切换。", tags:"射击 FPS 波次", u:"https://xiangnningm.pages.dev/", s:""},
-  {n:"D-Day Landings · Omaha Beach", c:"action", e:"🎖️", d:"奥马哈海滩登陆战场景复现，氛围沉重。", tags:"射击 战争 登陆", u:"https://d-day-landings.petergostev.chatgpt.site/", s:""},
-  {n:"FOUNDRY SHIFT", c:"action", e:"⚙️", d:"工业科幻风平台动作，抓钩移动。", tags:"动作 平台 抓钩", u:"https://foundry-shift.vraserx.chatgpt.site", s:""},
-  {n:"Whisker Bay", c:"chill", e:"🐱", d:"猫咪主题物理弹珠台。", tags:"休闲 猫 弹珠", u:"https://play.blcnyy.dev/whisker-bay", s:""},
-  {n:"Skip a Stone", c:"chill", e:"🪨", d:"打水漂模拟器：选石头、调角度、掷出去，看几个水花。", tags:"休闲 解压 打水漂", u:"https://skip-a-stone.chipchaunceytheonlyone.chatgpt.site/", s:""},
-  {n:"Slopwater", c:"action", e:"🍶", d:"西部酒馆枪战小游戏，快节奏对决。", tags:"动作 西部 决斗", u:"https://games.tslop.org/slopwater/", s:""},
+  {n:"STILLBREAK · Port Aurelia", c:"action", e:"💥", d:"可破坏港口城市，楼能炸、地能陷，物理破坏是卖点。", tags:"动作 破坏 物理", u:"https://jasonmichalas.github.io/stillbreak/", s:"https://github.com/JasonMichalas/stillbreak/blob/main/PROMPT.md", img:"webshots/jasonmichalas_github_io_stillbreak.jpg"},
+  {n:"枪火军团 · GATEFRONT", c:"action", e:"🔫", d:"第一人称射击，波次敌人+武器切换。", tags:"射击 FPS 波次", u:"https://xiangnningm.pages.dev/", s:"", img:"webshots/xiangnningm_pages_dev.jpg"},
+  {n:"D-Day Landings · Omaha Beach", c:"action", e:"🎖️", d:"奥马哈海滩登陆战场景复现，氛围沉重。", tags:"射击 战争 登陆", u:"https://d-day-landings.petergostev.chatgpt.site/", s:"", img:"webshots/d_day_landings_petergostev_chatgpt_site.jpg"},
+  {n:"FOUNDRY SHIFT", c:"action", e:"⚙️", d:"工业科幻风平台动作，抓钩移动。", tags:"动作 平台 抓钩", u:"https://foundry-shift.vraserx.chatgpt.site", s:"", img:"webshots/foundry_shift_vraserx_chatgpt_site.jpg"},
+  {n:"Whisker Bay", c:"chill", e:"🐱", d:"猫咪主题物理弹珠台。", tags:"休闲 猫 弹珠", u:"https://play.blcnyy.dev/whisker-bay", s:"", img:"webshots/play_blcnyy_dev_whisker_bay.jpg"},
+  {n:"Skip a Stone", c:"chill", e:"🪨", d:"打水漂模拟器：选石头、调角度、掷出去，看几个水花。", tags:"休闲 解压 打水漂", u:"https://skip-a-stone.chipchaunceytheonlyone.chatgpt.site/", s:"", img:"webshots/skip_a_stone_chipchaunceytheonlyone_chatgpt_site.jpg"},
+  {n:"Slopwater", c:"action", e:"🍶", d:"西部酒馆枪战小游戏，快节奏对决。", tags:"动作 西部 决斗", u:"https://games.tslop.org/slopwater/", s:"", img:"webshots/games_tslop_org_slopwater.jpg"},
   // ===== 模拟/经营 =====
-  {n:"Alder Valley Rail Atelier", c:"sim", e:"🚂", d:"铁路模型工坊：铺轨道、设道岔、跑火车，模型感精致。", tags:"模拟 火车 铺轨", u:"https://alder-valley-rail-atelier.nickfromlater.chatgpt.site/", s:""},
-  {n:"S3-PX4 · Assembly Explorer", c:"sim", e:"🛠️", d:"飞机装配交互讲解，螺旋桨 PX4 一步步装。", tags:"模拟 装配 飞机", u:"https://s3-px4-assembly.pages.dev", s:""},
-  {n:"Filament · 织物实验室", c:"sim", e:"🧶", d:"织物物理模拟（圣诞特别版），织物垂坠摆动。", tags:"模拟 织物 物理", u:"https://play.liyue.io/filament/", s:""},
-  {n:"NeuralKinetics", c:"sim", e:"🖐️", d:"手势识别交互 demo，摄像头手势控制。", tags:"模拟 手势 摄像头", u:"https://hand-touch-omega.vercel.app/", s:""},
-  {n:"模型竞技场 · Cyber LLM Pot", c:"sim", e:"🏛️", d:"17 个 AI 模型同台竞技场，看模型互搏。", tags:"模拟 AI 竞技", u:"https://cyber-llm-pot.cybersilverist.chatgpt.site", s:""},
-  {n:"SprayFit", c:"sim", e:"🎨", d:"喷漆模拟器：在虚拟墙面上涂鸦，换喷嘴调压力。", tags:"模拟 涂鸦 喷漆", u:"https://sprayfit-studio.thebuggeddev.chatgpt.site/", s:""},
+  {n:"Alder Valley Rail Atelier", c:"sim", e:"🚂", d:"铁路模型工坊：铺轨道、设道岔、跑火车，模型感精致。", tags:"模拟 火车 铺轨", u:"https://alder-valley-rail-atelier.nickfromlater.chatgpt.site/", s:"", img:"webshots/alder_valley_rail_atelier_nickfromlater_chatgpt_site.jpg"},
+  {n:"S3-PX4 · Assembly Explorer", c:"sim", e:"🛠️", d:"飞机装配交互讲解，螺旋桨 PX4 一步步装。", tags:"模拟 装配 飞机", u:"https://s3-px4-assembly.pages.dev", s:"", img:"webshots/s3_px4_assembly_pages_dev.jpg"},
+  {n:"Filament · 织物实验室", c:"sim", e:"🧶", d:"织物物理模拟（圣诞特别版），织物垂坠摆动。", tags:"模拟 织物 物理", u:"https://play.liyue.io/filament/", s:"", img:"webshots/play_liyue_io_filament.jpg"},
+  {n:"NeuralKinetics", c:"sim", e:"🖐️", d:"手势识别交互 demo，摄像头手势控制。", tags:"模拟 手势 摄像头", u:"https://hand-touch-omega.vercel.app/", s:"", img:"webshots/hand_touch_omega_vercel_app.jpg"},
+  {n:"模型竞技场 · Cyber LLM Pot", c:"sim", e:"🏛️", d:"17 个 AI 模型同台竞技场，看模型互搏。", tags:"模拟 AI 竞技", u:"https://cyber-llm-pot.cybersilverist.chatgpt.site", s:"", img:"webshots/cyber_llm_pot_cybersilverist_chatgpt_site.jpg"},
+  {n:"SprayFit", c:"sim", e:"🎨", d:"喷漆模拟器：在虚拟墙面上涂鸦，换喷嘴调压力。", tags:"模拟 涂鸦 喷漆", u:"https://sprayfit-studio.thebuggeddev.chatgpt.site/", s:"", img:"webshots/sprayfit_studio_thebuggeddev_chatgpt_site.jpg"},
   // ===== 更多 =====
-  {n:"Moonpaws · Волчонок и Чатти", c:"chill", e:"🐺", d:"俄语区作者的小狼冒险，卡通渲染。", tags:"休闲 冒险 卡通", u:"https://moonpaws-northern-forest.alina3am.chatgpt.site", s:""},
-  {n:"Honeydrop · Idle Pachinko", c:"chill", e:"🍯", d:"蜜蜂主题放置弹珠，挂机收蜂蜜。", tags:"休闲 放置 弹珠", u:"https://www.aigameshare.com/games/honeydrop-idle-pachinko?play=1&mode=fullscreen", s:""},
-  {n:"Tidal Coil · Dragon Snake", c:"chill", e:"🐉", d:"锦鲤龙蛇大陆冒险，磁力环玩法。", tags:"休闲 锦鲤 磁力", u:"https://www.aigameshare.com/games/tidal-coil-dragon-snake-game?play=1&mode=fullscreen", s:""},
-  {n:"Pixel World", c:"chill", e:"👾", d:"像素风沙盒小世界。", tags:"休闲 像素 沙盒", u:"https://pixel-world.lencx.chatgpt.site", s:""},
+  {n:"Moonpaws · Волчонок и Чатти", c:"chill", e:"🐺", d:"俄语区作者的小狼冒险，卡通渲染。", tags:"休闲 冒险 卡通", u:"https://moonpaws-northern-forest.alina3am.chatgpt.site", s:"", img:"webshots/moonpaws_northern_forest_alina3am_chatgpt_site.jpg"},
+  {n:"Honeydrop · Idle Pachinko", c:"chill", e:"🍯", d:"蜜蜂主题放置弹珠，挂机收蜂蜜。", tags:"休闲 放置 弹珠", u:"https://www.aigameshare.com/games/honeydrop-idle-pachinko?play=1&mode=fullscreen", s:"", img:"webshots/www_aigameshare_com_games_honeydrop_idle_pachinko.jpg"},
+  {n:"Tidal Coil · Dragon Snake", c:"chill", e:"🐉", d:"锦鲤龙蛇大陆冒险，磁力环玩法。", tags:"休闲 锦鲤 磁力", u:"https://www.aigameshare.com/games/tidal-coil-dragon-snake-game?play=1&mode=fullscreen", s:"", img:"webshots/www_aigameshare_com_games_tidal_coil_dragon_snake_game.jpg"},
+  {n:"Pixel World", c:"chill", e:"👾", d:"像素风沙盒小世界。", tags:"休闲 像素 沙盒", u:"https://pixel-world.lencx.chatgpt.site", s:"", img:"webshots/pixel_world_lencx_chatgpt_site.jpg"},
 ];
 
 const CATS = {official:"官方托管", racing:"竞速", world:"探索/世界", action:"动作/射击", sim:"模拟/经营", chill:"休闲/解压", cn:"中式美学"};
@@ -169,7 +172,9 @@ function render() {
   grid.innerHTML = list.map(g => {
     const badge = g.c === "official" ? '<span class="badge official">官方托管</span>' : '';
     const src = g.s ? ` · <a href="${g.s}" target="_blank" rel="noopener">来源帖</a>` : '';
+    const thumb = g.img ? `<div class="thumb"><img loading="lazy" src="${g.img}" alt="${g.n}"></div>` : '';
     return `<div class="card">
+      ${thumb}
       ${badge}
       <h3><span class="emoji">${g.e}</span> ${g.n}</h3>
       <div class="desc">${g.d}</div>
