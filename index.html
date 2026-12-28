@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Astra 可玩游戏库 · 42 款浏览器直接开玩</title>
-<meta name="description" content="从 2000+ 条帖子里筛出的 Astra/AI 生成游戏合集，全部浏览器直接开玩，无需下载。每周更新。">
+<title>Astra 可玩游戏库 · 48 款浏览器直接开玩</title>
+<meta name="description" content="从 6000+ 条帖子里筛出的 Astra/AI 生成游戏合集，全部浏览器直接开玩，无需下载。每周更新。">
 <style>
 * { margin:0; padding:0; box-sizing:border-box; }
 body {
@@ -45,6 +45,7 @@ h1 .accent { color:#10a37f; }
   background:#10a37f22; color:#10a37f; border:1px solid #10a37f44;
 }
 .card .badge.official { background:#f59e0b22; color:#f59e0b; border-color:#f59e0b44; }
+.card .badge.new { background:#ef444422; color:#ef4444; border-color:#ef444444; }
 .card .thumb { margin:-18px -18px 0; overflow:hidden; border-radius:14px 14px 0 0; aspect-ratio:16/9; background:#0d0f14; }
 .card .thumb img { width:100%; height:100%; object-fit:cover; display:block; transition:transform .25s; }
 .card:hover .thumb img { transform:scale(1.04); }
@@ -70,23 +71,24 @@ footer a { color:#10a37f; text-decoration:none; }
 <body>
 <div class="wrap">
 <header>
-  <h1>Astra 可玩游戏库 <span class="accent">42</span> 款</h1>
-  <div class="sub">从 2188 条帖子、1341 个链接里筛出来的，全部浏览器直接开玩，无需下载安装</div>
+  <h1>Astra 可玩游戏库 <span class="accent">48</span> 款</h1>
+  <div class="sub">从 6500+ 条帖子、3900 个链接里筛出来的，全部浏览器直接开玩，无需下载安装</div>
   <div class="stats">
-    <span><b>42</b>能玩</span>
-    <span><b>2</b>OpenAI 官方托管</span>
+    <span><b>48</b>能玩</span>
+    <span><b>3</b>OpenAI 官方托管</span>
     <span><b>0</b>安装次数</span>
   </div>
 </header>
 
 <div class="note">
-  <b>说明：</b>这些游戏全部由 AI（GPT-6.3 Astra 等）生成，单个文件几十 KB 到几 MB，点开即玩。部分需要键盘操作，手机部分可玩。链接由本站人工验证于 2026-12-26，失效请留言。原作者帖子链接都附在卡片下方，想看制作过程点「来源帖」。
+  <b>说明：</b>这些游戏全部由 AI（GPT-6.3 Astra 等）生成，单个文件几十 KB 到几 MB，点开即玩。部分需要键盘操作，手机部分可玩。链接由本站人工验证于 2026-12-28（首轮 2026-12-26），失效请留言。原作者帖子链接都附在卡片下方，想看制作过程点「来源帖」。
 </div>
 
 <div class="controls">
   <div class="search"><input id="q" placeholder="搜游戏名 / 类型 / 作者…"></div>
   <div class="tabs" id="tabs">
     <span class="tab active" data-cat="all">全部</span>
+    <span class="tab" data-cat="new">🆕 本周新增</span>
     <span class="tab" data-cat="official">官方托管</span>
     <span class="tab" data-cat="racing">竞速</span>
     <span class="tab" data-cat="world">探索/世界</span>
@@ -101,13 +103,20 @@ footer a { color:#10a37f; text-decoration:none; }
 <div class="grid" id="grid"></div>
 
 <footer>
-  <div>数据来源：X/小红书公开帖子 2188 条 → 1341 个外链 → 42 个验证可玩（2026-12-26）</div>
+  <div>数据来源：X/小红书公开帖子 6500+ 条 → 3900 个外链 → 48 个验证可玩（2026-12-26 首轮 42 款 / 2026-12-28 增补 6 款）</div>
   <div>游戏版权归原作者所有 · 本页仅做索引与推荐 · 关注公众号「AiBot机器人对话」获取更新</div>
 </footer>
 </div>
 
 <script>
 const GAMES = [
+  // ===== 2026-12-28 增补 =====
+  {n:"暴君之眼 · 第二人称决斗", c:"action", e:"👁️", d:"GPT-6.3「发明」的新玩法：你永远透过敌人的视角看自己操作，攻防瞬间错位，大脑短路体验。", tags:"新 决斗 骑士 创意玩法", u:"https://xn2rd.pages.dev/", s:"https://x.com/zdz4vr/status/2136154380797972494", img:"webshots/xn2rd_pages_dev.jpg", nw:1},
+  {n:"霜线 · 最后的信号", c:"world", e:"❄️", d:"5MB 极寒末日生存：废弃车辆→冰湖→变异鹿→暴风雪找营地→生火。OpenAI 官方托管，画面惊人。", tags:"新 官方 末日 生存 雪原", u:"https://frostline.fanqie888.chatgpt.site", s:"https://x.com/SharkGevinBTC/status/2137107401262112834", img:"webshots/frostline_fanqie888_chatgpt_site.jpg", nw:1},
+  {n:"云海猎舰 · SKYBREAK", c:"action", e:"🛩️", d:"3D 机甲空战：Astra 开发 + Tripo 3D/Blender 造机甲 + Three.js 渲染，作者磨了一周的第一版。", tags:"新 机甲 空战 3D", u:"https://play.liyue.io/skybreak/", s:"https://x.com/liyue_ai/status/2137181567969886457", img:"webshots/play_liyue_io_skybreak.jpg", nw:1},
+  {n:"Chop the Tree · 砍树", c:"chill", e:"🪓", d:"第一人称雾林砍树，一斧一钉，解压向。", tags:"新 解压 砍树 休闲", u:"https://wantlvm-lab.github.io/chop-the-tree/", s:"https://x.com/XPulsel/status/2136483498068459948", img:"webshots/wantlvm_lab_github_io_chop_the_tree.jpg", nw:1},
+  {n:"Age of War · 像素红警", c:"sim", e:"🚀", d:"像素风 RTS（红警 like），磨了一周多，网页即玩+好友联机，已上 TapTap Play 平台。", tags:"新 RTS 红警 联机 像素", u:"https://play.taptap.com/g/yxjaad-age-of-war", s:"https://x.com/DashHuang/status/2136812816036499481", img:"webshots/play_taptap_com_age_of_war.jpg", nw:1},
+  {n:"谁在发帖，谁被看见？", c:"viz", e:"📊", d:"不是游戏但极好看：7 万条招聘帖数据新闻，双渠道追踪猎头群 2022—2026 变迁，滚动叙事。", tags:"新 数据可视化 互动叙事", u:"https://talent-observatory.pages.dev/", s:"https://x.com/Sundayai_/status/2136082480021316049", img:"webshots/talent_observatory_pages_dev.jpg", nw:1},
   // ===== OpenAI 官方托管 =====
   {n:"Emberfall · The Hollow Below", c:"official", e:"🕯️", d:"OpenAI 官方托管的 Astra 示范作。地下世界探索，黑暗中举灯前行，光影是最大亮点。", tags:"官方 地下城 探索 光影", u:"https://emberfall-hollow-playtest.openai.chatgpt.site/", s:"", img:"webshots/emberfall_hollow_playtest_openai_chatgpt_site.jpg"},
   {n:"巴黎地铁模拟器 Métro Paris", c:"official", e:"🚇", d:"OpenAI 官方托管的另一款。坐进巴黎地铁驾驶室，沿真实线路开一圈。", tags:"官方 模拟 驾驶 巴黎", u:"https://metro-paris-simulator.openai.chatgpt.site/", s:"", img:"webshots/metro_paris_simulator_openai_chatgpt_site.jpg"},
@@ -159,18 +168,18 @@ const GAMES = [
   {n:"Pixel World", c:"chill", e:"👾", d:"像素风沙盒小世界。", tags:"休闲 像素 沙盒", u:"https://pixel-world.lencx.chatgpt.site", s:"", img:"webshots/pixel_world_lencx_chatgpt_site.jpg"},
 ];
 
-const CATS = {official:"官方托管", racing:"竞速", world:"探索/世界", action:"动作/射击", sim:"模拟/经营", chill:"休闲/解压", cn:"中式美学"};
+const CATS = {new:"本周新增", official:"官方托管", racing:"竞速", world:"探索/世界", action:"动作/射击", sim:"模拟/经营", chill:"休闲/解压", cn:"中式美学", viz:"数据可视化"};
 let curCat = "all", curQ = "";
 
 function render() {
   const grid = document.getElementById('grid');
   const q = curQ.trim().toLowerCase();
   const list = GAMES.filter(g =>
-    (curCat === "all" || g.c === curCat) &&
+    (curCat === "all" || (curCat === "new" ? g.nw : g.c === curCat)) &&
     (!q || (g.n + g.d + g.tags).toLowerCase().includes(q))
   );
   grid.innerHTML = list.map(g => {
-    const badge = g.c === "official" ? '<span class="badge official">官方托管</span>' : '';
+    const badge = g.c === "official" ? '<span class="badge official">官方托管</span>' : (g.nw ? '<span class="badge new">NEW</span>' : '');
     const src = g.s ? ` · <a href="${g.s}" target="_blank" rel="noopener">来源帖</a>` : '';
     const thumb = g.img ? `<div class="thumb"><img loading="lazy" src="${g.img}" alt="${g.n}"></div>` : '';
     return `<div class="card">
@@ -180,7 +189,7 @@ function render() {
       <div class="desc">${g.d}</div>
       <div class="meta"><span>${CATS[g.c] || g.c}</span></div>
       <a class="play" href="${g.u}" target="_blank" rel="noopener">▶ 直接开玩</a>
-      <div class="src">人工验证可用 · 2026-12-26${src}</div>
+      <div class="src">人工验证可用 · ${g.nw ? '2026-12-28' : '2026-12-26'}${src}</div>
     </div>`;
   }).join('') || '<div style="grid-column:1/-1;text-align:center;color:#6b7280;padding:48px 0">没有匹配的游戏，换个词试试</div>';
   document.querySelector('h1 .accent').textContent = list.length;
